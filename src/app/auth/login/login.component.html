@@ -1,0 +1,62 @@
+<!-- <form #form="ngForm" (ngSubmit)="onSubmit(form)">
+  <h2>Login</h2>
+
+  <div class="control-row">
+    <div class="control no-margin">
+      <label for="email">Email</label>
+      <input id="email" type="email" name="email" ngModel required email #email="ngModel" /> -->
+      <!--check if email is valid using the email attribute-->
+    <!-- </div> -->
+
+    <!-- <div class="control no-margin"> -->
+      <!-- <label for="password">Password</label> -->
+      <!-- <input id="password" type="password" name="password" ngModel required minlength="6" #password="ngModel" /> -->
+      <!-- check if password is at least six characters long using "minlength" -->
+    <!-- </div> -->
+
+    <!-- <button class="button">Login</button> -->
+  <!-- </div> -->
+
+  <!-- @if (form.form.controls['email'].touched && form.form.controls['password'] && form.form.invalid){ -->
+  <!-- @if (email.touched && password.touched && form.form.invalid){ -->
+  <!-- @if (email.touched && email.dirty && email.invalid){
+    <p class="control-error">
+      Invalid Email address entered.
+    </p> 
+  }
+  @if (password.touched && password.dirty && password.invalid){
+    <p class="control-error">
+      Invalid Password entered - must be at least 6 characters long.
+    </p> 
+  }
+</form>  -->
+
+
+<!-- --------------- REACTIVE FORM METHOD ------------------- -->
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+  <h2>Login</h2>
+
+  <div class="control-row">
+    <div class="control no-margin">
+      <label for="email">Email</label>
+      <input id="email" type="email" [formControl]="form.controls.email" />
+    </div>
+
+    <div class="control no-margin">
+      <label for="password">Password</label>
+      <input id="password" type="password" formControlName="password" />
+    </div>
+
+    <button class="button">Login</button>
+  </div>
+
+  <!-- @if(form.controls.email.touched && form.controls.email.dirty && formcontrols.email.invalid){ -->
+  @if(emailIsInvalid){
+    <p class="control-error">Please enter a valid email address.</p>
+  }
+
+  @if(passwordIsInvalid){
+    <p class="control-error">Please enter a validPassword (must be at least 6 characters long and contain a question mark).</p>
+  }
+
+</form>
